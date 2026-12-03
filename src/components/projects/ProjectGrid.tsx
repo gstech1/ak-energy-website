@@ -1,5 +1,6 @@
 import { getWebsiteProjects } from "@/lib/website-cms-api";
 import ProjectCard from "./ProjectCard";
+import { SiteText } from "@/components/site-content/SiteContentProvider";
 
 const API_URL = (
   process.env.NEXT_PUBLIC_API_URL ||
@@ -48,14 +49,13 @@ export default async function ProjectGrid() {
 
         <div className="mb-16 text-center">
           <h2 className="text-5xl font-black text-slate-900">
-            Completed Projects
+            <SiteText pageKey="projects" itemKey="projects.title" label="လုပ်ငန်းစာမျက်နှာ ခေါင်းစဉ်" as="span" defaultValue="Completed Projects" />
           </h2>
 
           <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-green-500" />
 
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-600">
-            Explore our completed solar energy, electrical and backup power
-            projects across Myanmar.
+            <SiteText pageKey="projects" itemKey="projects.description" label="လုပ်ငန်းစာမျက်နှာ ရှင်းလင်းချက်" as="span" defaultValue="Explore our completed solar energy, electrical and backup power projects across Myanmar." />
           </p>
         </div>
 

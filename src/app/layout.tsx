@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import DomainFavicon from "@/components/DomainFavicon";
+import { SiteContentProvider } from "@/components/site-content/SiteContentProvider";
 
 export const metadata: Metadata = {
   icons: {
@@ -64,7 +65,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <DomainFavicon />
-        {children}
+        <SiteContentProvider>{children}</SiteContentProvider>
       </body>
     </html>
   );

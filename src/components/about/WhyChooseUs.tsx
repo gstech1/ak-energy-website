@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import SectionTitle from "@/components/common/SectionTitle";
 import { whyChooseItems } from "@/data/whyChoose";
+import { SiteImage, SiteText } from "@/components/site-content/SiteContentProvider";
 
 export default function WhyChooseUs() {
   return (
@@ -15,6 +16,8 @@ export default function WhyChooseUs() {
           badge="WHY CHOOSE US"
           title="Trusted Energy Partner"
           description="We deliver reliable energy solutions backed by professional service and genuine products."
+          pageKey="home"
+          itemPrefix="whyChoose"
         />
 
         <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
@@ -28,8 +31,11 @@ export default function WhyChooseUs() {
 
               {/* Image */}
               <div className="flex h-72 items-center justify-center bg-white p-8">
-                <Image
-                  src={item.image}
+                <SiteImage
+                  pageKey="home"
+                  itemKey={`whyChoose.card.${item.id}.image`}
+                  defaultSrc={item.image}
+                  label={`${item.title} ပုံ`}
                   alt={item.title}
                   width={320}
                   height={320}
@@ -40,11 +46,11 @@ export default function WhyChooseUs() {
               {/* Content */}
               <div className="p-8">
                 <h3 className="mb-4 text-2xl font-bold text-slate-900">
-                  {item.title}
+                  <SiteText pageKey="home" itemKey={`whyChoose.card.${item.id}.title`} label={`${item.title} ခေါင်းစဉ်`} defaultValue={item.title} />
                 </h3>
 
                 <p className="leading-7 text-slate-600">
-                  {item.description}
+                  <SiteText pageKey="home" itemKey={`whyChoose.card.${item.id}.description`} label={`${item.title} ရှင်းလင်းချက်`} defaultValue={item.description} />
                 </p>
               </div>
             </Link>

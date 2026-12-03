@@ -16,6 +16,8 @@ import {
 
 import SectionTitle from "@/components/common/SectionTitle";
 import { getWebsiteProjects } from "@/lib/website-cms-api";
+import { usePathname } from "next/navigation";
+import { SiteImage, SiteText } from "@/components/site-content/SiteContentProvider";
 
 // ==========================================
 // TYPES
@@ -71,6 +73,8 @@ function getImageUrl(
 // ==========================================
 
 export default function Projects() {
+  const pathname = usePathname();
+  const pageKey = pathname === "/projects" ? "projects" : "home";
   const [projects, setProjects] = useState<
     WebsiteProject[]
   >([]);
@@ -201,6 +205,8 @@ export default function Projects() {
           badge="OUR PROJECTS"
           title="Reliable Energy Solutions Across Myanmar"
           description="From residential rooftops to large-scale commercial and industrial installations, we deliver reliable, efficient, and sustainable energy solutions tailored to every customer's needs."
+          pageKey={pageKey}
+          itemPrefix="projects"
         />
 
         <div className="grid gap-8 lg:grid-cols-3">
@@ -226,14 +232,20 @@ export default function Projects() {
                   <div className="relative h-72 overflow-hidden">
 
                     {isBackendImage ? (
-                      <img
-                        src={project.image}
+                      <SiteImage
+                        pageKey={pageKey}
+                        itemKey={`projects.card.${project.id}.image`}
+                        defaultSrc={project.image}
+                        label={`${project.title} ပုံ`}
                         alt={project.title}
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                       />
                     ) : (
-                      <Image
-                        src={project.image}
+                      <SiteImage
+                        pageKey={pageKey}
+                        itemKey={`projects.card.${project.id}.image`}
+                        defaultSrc={project.image}
+                        label={`${project.title} ပုံ`}
                         alt={project.title}
                         fill
                         className="object-cover transition duration-700 group-hover:scale-110"
@@ -247,7 +259,7 @@ export default function Projects() {
                   <div className="space-y-5 p-8">
 
                     <h3 className="text-2xl font-bold text-slate-900">
-                      {project.title}
+                      <SiteText pageKey={pageKey} itemKey={`projects.card.${project.id}.title`} label="လုပ်ငန်းအမည်" defaultValue={project.title} />
                     </h3>
 
                     {/* Location */}
@@ -256,11 +268,11 @@ export default function Projects() {
 
                       <div className="flex items-center gap-2 text-slate-600">
                         <MapPin className="h-5 w-5 text-slate-500" />
-                        <span>Location</span>
+                        <SiteText pageKey={pageKey} itemKey="projects.label.location" label="တည်နေရာ ခေါင်းစဉ်" defaultValue="Location" />
                       </div>
 
                       <span className="font-medium text-slate-900">
-                        {project.location}
+                        <SiteText pageKey={pageKey} itemKey={`projects.card.${project.id}.location`} label={`${project.title} တည်နေရာ`} defaultValue={project.location} />
                       </span>
 
                     </div>
@@ -271,11 +283,11 @@ export default function Projects() {
 
                       <div className="flex items-center gap-2 text-slate-600">
                         <Zap className="h-5 w-5 text-green-600" />
-                        <span>Capacity</span>
+                        <SiteText pageKey={pageKey} itemKey="projects.label.capacity" label="စွမ်းအား ခေါင်းစဉ်" defaultValue="Capacity" />
                       </div>
 
                       <span className="font-semibold text-slate-900">
-                        {project.capacity}
+                        <SiteText pageKey={pageKey} itemKey={`projects.card.${project.id}.capacity`} label={`${project.title} စွမ်းအား`} defaultValue={project.capacity} />
                       </span>
 
                     </div>
@@ -286,11 +298,11 @@ export default function Projects() {
 
                       <div className="flex items-center gap-2 text-slate-600">
                         <Sun className="h-5 w-5 text-amber-500" />
-                        <span>Solar Panels</span>
+                        <SiteText pageKey={pageKey} itemKey="projects.label.panels" label="ဆိုလာပြား ခေါင်းစဉ်" defaultValue="Solar Panels" />
                       </div>
 
                       <span className="font-semibold text-slate-900">
-                        {project.panels}
+                        <SiteText pageKey={pageKey} itemKey={`projects.card.${project.id}.panels`} label={`${project.title} ဆိုလာပြား`} defaultValue={project.panels} />
                       </span>
 
                     </div>
@@ -301,11 +313,11 @@ export default function Projects() {
 
                       <div className="flex items-center gap-2 text-slate-600">
                         <Zap className="h-5 w-5 text-blue-500" />
-                        <span>Inverter</span>
+                        <SiteText pageKey={pageKey} itemKey="projects.label.inverter" label="အင်ဗာတာ ခေါင်းစဉ်" defaultValue="Inverter" />
                       </div>
 
                       <span className="font-semibold text-slate-900">
-                        {project.inverter}
+                        <SiteText pageKey={pageKey} itemKey={`projects.card.${project.id}.inverter`} label={`${project.title} အင်ဗာတာ`} defaultValue={project.inverter} />
                       </span>
 
                     </div>
@@ -316,11 +328,11 @@ export default function Projects() {
 
                       <div className="flex items-center gap-2 text-slate-600">
                         <Battery className="h-5 w-5 text-emerald-500" />
-                        <span>Battery</span>
+                        <SiteText pageKey={pageKey} itemKey="projects.label.battery" label="ဘက်ထရီ ခေါင်းစဉ်" defaultValue="Battery" />
                       </div>
 
                       <span className="font-semibold text-slate-900">
-                        {project.battery}
+                        <SiteText pageKey={pageKey} itemKey={`projects.card.${project.id}.battery`} label={`${project.title} ဘက်ထရီ`} defaultValue={project.battery} />
                       </span>
 
                     </div>
@@ -344,7 +356,7 @@ export default function Projects() {
             href="/projects"
             className="inline-flex items-center rounded-full bg-blue-900 px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:bg-green-600 hover:shadow-xl"
           >
-            View All Projects →
+            <SiteText pageKey={pageKey} itemKey="projects.viewAll" label="လုပ်ငန်းအားလုံးကြည့်ရန် စာသား" defaultValue="View All Projects →" />
           </Link>
 
         </div>

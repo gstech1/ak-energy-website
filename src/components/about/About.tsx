@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { aboutItems } from "@/data/about";
+import { SiteImage, SiteText } from "@/components/site-content/SiteContentProvider";
 
 export default function About() {
   return (
@@ -19,16 +20,15 @@ export default function About() {
         {/* Section Title */}
         <div className="mb-16 text-center">
           <p className="font-semibold uppercase tracking-widest text-green-600">
-            About Us
+            <SiteText pageKey="home" itemKey="about.eyebrow" label="ကျွန်ုပ်တို့အကြောင်း အပေါ်စာတန်း" defaultValue="About Us" />
           </p>
 
           <h2 className="mt-4 text-5xl font-black text-slate-900">
-            Discover Our Company
+            <SiteText pageKey="home" itemKey="about.title" label="ကျွန်ုပ်တို့အကြောင်း ခေါင်းစဉ်" as="span" defaultValue="Discover Our Company" />
           </h2>
 
           <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-600">
-            Learn more about our company, our values and our commitment to
-            delivering reliable energy solutions across Myanmar.
+            <SiteText pageKey="home" itemKey="about.description" label="ကျွန်ုပ်တို့အကြောင်း ရှင်းလင်းချက်" as="span" defaultValue="Learn more about our company, our values and our commitment to delivering reliable energy solutions across Myanmar." />
           </p>
         </div>
 
@@ -42,8 +42,11 @@ export default function About() {
             >
               {/* Image */}
               <div className="flex h-72 items-center justify-center bg-white/50 p-8">
-                <Image
-                  src={item.image}
+                <SiteImage
+                  pageKey="home"
+                  itemKey={`about.card.${item.slug}.image`}
+                  defaultSrc={item.image}
+                  label={`${item.title} ပုံ`}
                   alt={item.title}
                   width={240}
                   height={240}
@@ -54,15 +57,15 @@ export default function About() {
               {/* Content */}
               <div className="p-8">
                 <h3 className="text-2xl font-black text-slate-900">
-                  {item.title}
+                  <SiteText pageKey="home" itemKey={`about.card.${item.slug}.title`} label={`${item.title} အမည်`} defaultValue={item.title} />
                 </h3>
 
                 <p className="mt-4 text-slate-600">
-                  {item.shortDescription}
+                  <SiteText pageKey="home" itemKey={`about.card.${item.slug}.description`} label={`${item.title} အကျဉ်းချုပ်`} defaultValue={item.shortDescription} />
                 </p>
 
                 <span className="mt-8 inline-flex font-bold text-green-600 transition group-hover:translate-x-1">
-                  Learn More →
+                  <SiteText pageKey="home" itemKey="about.card.learnMore" label="ပိုမိုလေ့လာရန် စာသား" defaultValue="Learn More →" />
                 </span>
               </div>
             </Link>
