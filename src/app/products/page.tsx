@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { products } from "@/data/products";
+import { SiteImage, SiteText } from "@/components/site-content/SiteContentProvider";
 
 export const metadata = {
   title: "Products | Arkar Min Thukha Electro Trading Co., Ltd.",
@@ -35,7 +36,7 @@ export default function ProductsPage() {
 
               <span>/</span>
 
-              <span className="text-white">Products</span>
+              <span className="text-white"><SiteText pageKey="products" itemKey="products.breadcrumb" label="ထုတ်ကုန်စာမျက်နှာ ခေါင်းစဉ်" defaultValue="Products" /></span>
             </div>
 
             {/* Logos */}
@@ -59,15 +60,15 @@ export default function ProductsPage() {
 
             {/* Company */}
             <h1 className="mt-5 text-3xl font-black leading-tight text-white sm:mt-8 sm:text-5xl">
-              ARKAR MIN THUKHA
+              <SiteText pageKey="products" itemKey="products.hero.title" label="ထုတ်ကုန်စာမျက်နှာ ခေါင်းစဉ်" as="span" defaultValue="ARKAR MIN THUKHA" />
             </h1>
 
             <p className="mt-2 text-sm tracking-[0.2em] text-green-300 sm:mt-3 sm:text-xl sm:tracking-[0.3em]">
-              ELECTRO TRADING CO., LTD.
+              <SiteText pageKey="products" itemKey="products.hero.company" label="ကုမ္ပဏီအမည်" as="span" defaultValue="ELECTRO TRADING CO., LTD." />
             </p>
 
             <p className="mt-3 text-sm text-slate-200 sm:mt-4 sm:text-lg">
-              Official Distributor of SUNTREE in Myanmar
+              <SiteText pageKey="products" itemKey="products.hero.description" label="ကုန်ပစ္စည်းအပေါ်စာ" as="span" defaultValue="Official Distributor of SUNTREE in Myanmar" />
             </p>
           </div>
         </div>
@@ -84,8 +85,11 @@ export default function ProductsPage() {
                 className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-2 hover:shadow-xl"
               >
                 <div className="flex h-72 items-center justify-center bg-slate-50 p-8">
-                  <Image
-                    src={product.image}
+                  <SiteImage
+                    pageKey="products"
+                    itemKey={`products.card.${product.slug}.image`}
+                    defaultSrc={product.image}
+                    label={`${product.title} ပုံ`}
                     alt={product.title}
                     width={250}
                     height={250}
@@ -95,15 +99,15 @@ export default function ProductsPage() {
 
                 <div className="p-8">
                   <h2 className="text-3xl font-black text-slate-900">
-                    {product.title}
+                    <SiteText pageKey="products" itemKey={`products.card.${product.slug}.title`} label={`${product.title} အမည်`} defaultValue={product.title} />
                   </h2>
 
                   <p className="mt-4 text-slate-600">
-                    {product.shortDescription}
+                    <SiteText pageKey="products" itemKey={`products.card.${product.slug}.description`} label={`${product.title} ရှင်းလင်းချက်`} defaultValue={product.shortDescription} />
                   </p>
 
                   <span className="mt-8 inline-flex font-bold text-green-600">
-                    View Details →
+                    <SiteText pageKey="products" itemKey="products.card.viewDetails" label="အသေးစိတ်ကြည့်ရန်" defaultValue="View Details →" />
                   </span>
                 </div>
               </Link>

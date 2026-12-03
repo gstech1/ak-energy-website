@@ -1,28 +1,40 @@
 import Link from "next/link";
 import Image from "next/image";
+import { SiteImage, SiteText } from "@/components/site-content/SiteContentProvider";
 
 interface AboutHeroProps {
   title: string;
   subtitle: string;
+  pageKey?: string;
 }
 
 export default function AboutHero({
   title,
   subtitle,
+  pageKey,
 }: AboutHeroProps) {
   return (
     <section className="relative overflow-hidden py-14 text-white sm:py-24">
       {/* Background */}
-      <Image
+      {pageKey ? <SiteImage
+        pageKey={pageKey}
+        itemKey="about.hero.background"
+        defaultSrc="/images/about/hero/about.png"
+        label="ကုမ္ပဏီအကြောင်း ခေါင်းပုံ"
+        alt="About Hero"
+        fill
+        priority
+        className="object-cover"
+      /> : <Image
         src="/images/about/hero/about.png"
         alt="About Hero"
         fill
         priority
         className="object-cover"
-      />
+      />}
 
       {/* Overlay */}
-      <div className="absolute inset-0 bg-slate-900/65" />
+      <div className="pointer-events-none absolute inset-0 bg-slate-900/65" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         {/* Breadcrumb */}
@@ -39,7 +51,7 @@ export default function AboutHero({
 
           <span>/</span>
 
-          <span className="text-white">{title}</span>
+          <span className="text-white">{pageKey ? <SiteText pageKey={pageKey} itemKey="about.breadcrumb" label="ကုမ္ပဏီအမည် breadcrumb" defaultValue={title} /> : title}</span>
         </div>
 
         {/* Company */}
@@ -72,27 +84,27 @@ export default function AboutHero({
           {/* Company Name */}
           <div className="min-w-0">
             <h2 className="text-3xl font-black leading-tight tracking-tight text-white sm:text-3xl">
-              ARKAR MIN THUKHA
+              <SiteText pageKey={pageKey || "about"} itemKey="about.company" label="ကုမ္ပဏီအမည်" defaultValue="ARKAR MIN THUKHA" />
             </h2>
 
             <p className="mt-2 text-sm font-semibold tracking-[0.2em] text-green-300 sm:text-base sm:tracking-[0.28em]">
-              ELECTRO TRADING CO., LTD.
+              <SiteText pageKey={pageKey || "about"} itemKey="about.companyType" label="ကုမ္ပဏီအမျိုးအစား" defaultValue="ELECTRO TRADING CO., LTD." />
             </p>
 
             <p className="mt-2 text-sm text-slate-200 sm:mt-3 sm:text-base">
-              Official Distributor of SUNTREE in Myanmar
+              <SiteText pageKey={pageKey || "about"} itemKey="about.distributor" label="ဖြန့်ချိသူဖော်ပြချက်" defaultValue="Official Distributor of SUNTREE in Myanmar" />
             </p>
           </div>
         </div>
 
         {/* Page Title */}
         <h1 className="mt-10 bg-gradient-to-r from-white via-green-200 to-green-400 bg-clip-text text-4xl font-black leading-tight text-transparent sm:mt-14 sm:text-6xl">
-          {title}
+          {pageKey ? <SiteText pageKey={pageKey} itemKey="about.title" label="ကုမ္ပဏီစာမျက်နှာ ခေါင်းစဉ်" defaultValue={title} /> : title}
         </h1>
 
         {/* Subtitle */}
         <p className="mt-5 max-w-3xl text-base leading-7 text-slate-100 sm:mt-6 sm:text-xl sm:leading-9">
-          {subtitle}
+          {pageKey ? <SiteText pageKey={pageKey} itemKey="about.description" label="ကုမ္ပဏီစာမျက်နှာ မိတ်ဆက်စာ" defaultValue={subtitle} /> : subtitle}
         </p>
       </div>
     </section>

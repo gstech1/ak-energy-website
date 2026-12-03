@@ -1,5 +1,5 @@
-import Image from "next/image";
 import HeroContent from "./HeroContent";
+import { SiteImage } from "@/components/site-content/SiteContentProvider";
 
 export default function Hero() {
   return (
@@ -9,8 +9,11 @@ export default function Hero() {
     >
       {/* Background Image */}
 
-      <Image
-        src="/images/hero/hero-bg.png"
+      <SiteImage
+        pageKey="home"
+        itemKey="hero.background"
+        defaultSrc="/images/hero/hero-bg.png"
+        label="ပင်မစာမျက်နှာ နောက်ခံပုံ"
         alt="AK Energy Hero Background"
         fill
         priority
@@ -20,15 +23,15 @@ export default function Hero() {
 
       {/* Dark Overlay */}
 
-      <div className="absolute inset-0 bg-slate-950/55" />
+      <div className="pointer-events-none absolute inset-0 bg-slate-950/55" />
 
       {/* Left Gradient */}
 
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/65 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/65 to-transparent" />
 
       {/* Bottom Gradient */}
 
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-slate-950 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-slate-950 to-transparent" />
 
       {/* Content */}
 
